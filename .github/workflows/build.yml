@@ -1,0 +1,49 @@
+name: build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build 32-bit Windows DLL (MSVC)
+        shell: pwsh
+        run: |
+          cmake -S . -B build/windows -A Win32
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build/windows --config Release --target NPatcher
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item build/windows/Release/NPatcher.dll dist/NPatcher.dll
+
+      - name: Build 32-bit Linux SO (Zig cross-compile)
+        shell: pwsh
+        run: |
+          python -m pip install --disable-pip-version-check ziglang==0.15.2
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $zig = python -c "import os, ziglang; print(os.path.join(os.path.dirname(ziglang.__file__), 'zig.exe'))"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force dist | Out-Null
+          $zigArgs = @(
+            'c++', '-target', 'x86-linux-gnu', '-std=c++17', '-O2', '-fPIC',
+            '-fno-exceptions', '-fno-rtti', '-fvisibility=hidden',
+            '-shared', '-Wl,-z,noexecstack', '-s',
+            '-o', 'dist/NPatcher.so', 'src/npatcher.cpp', '-ldl'
+          )
+          & $zig @zigArgs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Upload the only artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NPatcher
+          path: |
+            dist/NPatcher.dll
+            dist/NPatcher.so
+          if-no-files-found: error

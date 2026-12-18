@@ -1,0 +1,45 @@
+--- server log ---
+
+----------
+Loaded log file: "server_log.txt".
+----------
+
+SA-MP Dedicated Server
+----------------------
+v0.3.7-R2, (C)2005-2015 SA-MP Team
+
+[15:04:51] filterscripts = ""  (string)
+[15:04:51]
+[15:04:51] Server Plugins
+[15:04:51] --------------
+[15:04:51]  Loading plugin: NPatcher
+[15:04:51] [NPatcher] samp-server.exe nickname validator hooked at 0x00468d30
+[15:04:51] [NPatcher] USER32!CharLowerA guard hooked at 0x751a3bf0
+[15:04:51] [NPatcher] nickname hook installed.
+[15:04:51]   Loaded.
+[15:04:51]  Loaded 1 plugins.
+
+[15:04:51]
+[15:04:51] Filterscripts
+[15:04:51] ---------------
+[15:04:51]   Loaded 0 filterscripts.
+
+[15:04:51] AllowAdminTeleport() : function is deprecated. Please see OnPlayerClickMap()
+[15:04:51]
+----------------------------------
+[15:04:51]   Bare Script
+
+[15:04:51] ----------------------------------
+
+[15:04:51] Number of vehicle models: 0
+
+--- remote calls ---
+plugin_loaded=True
+target @ 0x00468D30: e9cb82cb7390909090908d9b00000000
+Alice -> 0
+Alice+ -> 0
+Alice$ -> 1
+Alice  -> 1
+abc;def -> 0
+abc\def -> 1
+CP1251 -> 0

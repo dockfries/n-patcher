@@ -1,0 +1,12 @@
+/build/
+/dist/
+/.vs/
+/NPatcher.dll
+/samp037R2-2-1/
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.zip
+__pycache__/

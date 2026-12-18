@@ -1,0 +1,37 @@
+[TESTINIT] booted
+
+Started server on port: 17790, with maxplayers: 1 lanmode is OFF.
+
+[TESTINIT] saw hook-installed log
+----- server_log.txt -----
+
+----------
+Loaded log file: "server_log.txt".
+----------
+
+SA-MP Dedicated Server
+----------------------
+v0.3.7-R2, (C)2005-2015 SA-MP Team
+
+[06:57:41] filterscripts = ""  (string)
+[06:57:41]
+[06:57:41] Server Plugins
+[06:57:41] --------------
+[06:57:41]  Loading plugin: NPProbeBefore.so
+[06:57:41] [NPProbe] Alice=0 plus=1 dollar=0 space=1 cp1251=1 high=1 semicolon=1 backslash=1
+[06:57:41]   Loaded.
+[06:57:41]  Loading plugin: NPatcher.so
+[06:57:41] [NPatcher] samp03svr nickname validator hooked at 0x080d5b30
+[06:57:41] [NPatcher] nickname hook installed.
+[06:57:41]   Loaded.
+[06:57:41]  Loading plugin: NPProbeAfter.so
+[06:57:41] [NPProbe] Alice=0 plus=0 dollar=1 space=1 cp1251=0 high=0 semicolon=0 backslash=1
+[06:57:41]   Loaded.
+[06:57:41]  Loaded 3 plugins.
+
+
+----- end server_log.txt -----
+e9 7b 2e 8b af 90 90 90 90 90
+[TESTINIT] VALIDATOR_PATCHED=1
+[TESTINIT] poweroff
+[    1.703627] reboot: Power down
